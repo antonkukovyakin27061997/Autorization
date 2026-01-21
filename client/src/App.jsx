@@ -4,19 +4,21 @@ import viteLogo from '/vite.svg'
 import './App.css'
 import Home from './components/Home'
 import Register from './components/Register'
-import {link, useNavigate} from 'react-router-dom'
+import {BrowserRouter, Link, Route, Routes,useNavigate} from 'react-router-dom'
+import Layout from './components/Layout'
+import Login from './components/Login'
 
 function App() {
-  const [count, setCount] = useState(0)
-  const navigate = useNavigate();
   return (
-<>
-  <h2>Главная страница</h2>
-  <nav>
-    <Link to='/'>Главная</Link>
-    <Link to='/register'>Регистрация</Link>
-  </nav>
-</>
+    <BrowserRouter>
+    <Routes>
+      <Route path='/' element={<Layout/>}>
+        <Route element={<Home/>}/>
+        <Route path='/register' element={<Register/>}/>
+        <Route path='/login' element={<Login/>}/>
+      </Route>
+    </Routes>
+    </BrowserRouter>
   )
 }
 
