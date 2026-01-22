@@ -17,8 +17,10 @@ const Register = () => {
     }
 
     return (
-        <div>
-            <h2>Страница регистрации</h2>
+        <div className='autorization'>
+            <div className='pageregistration'>
+                <h2>Страница регистрации</h2>
+            </div>
             <form className='registerblock' onSubmit={handleSubmiit}>
                 <div className='registerdesing'>
                 <label htmlFor="">Имя пользователя</label>
@@ -45,7 +47,9 @@ const Register = () => {
                     onChange={(e) => setForm({...form,email:e.target.value})}
                     placeholder='Email' />
                 </div>
+                <div className='registration'>
                 <button type='submit'>Зарегистрироваться</button>
+                </div>
             </form>
             <div>
                 <p>У вас уже есть аккаунт?<a href="">Войти?</a></p>
